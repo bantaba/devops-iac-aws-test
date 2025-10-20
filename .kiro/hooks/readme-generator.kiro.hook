@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "README Generator",
+  "description": "Automatically generates and updates a README.md file in the project root directory whenever Terraform files or project structure changes",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tf",
+      "terraform.tfvars",
+      "scripts/*.sh",
+      "tests/**/*.sh"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Generate a comprehensive README.md file in the project root directory that summarizes this three-tier web application infrastructure project. Include sections for: project overview, architecture description, AWS services used, prerequisites, setup instructions, usage commands, testing information, and project structure. Base the content on the Terraform files and follow the established patterns from the tech.md, structure.md, and product.md guidelines. Make it professional and informative for developers who need to understand and work with this infrastructure."
+  }
+}

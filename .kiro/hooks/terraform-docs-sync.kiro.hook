@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Terraform Documentation Sync",
+  "description": "Monitors all Terraform source files and related configuration files for changes, then automatically updates project documentation to reflect infrastructure modifications",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tf",
+      "*.tfvars",
+      ".terraform.lock.hcl",
+      "scripts/*.sh",
+      "tests/**/*.sh"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "The Terraform infrastructure files have been modified. Please review the changes and update the project documentation accordingly. Focus on updating any README files or documentation in a /docs folder to reflect the current infrastructure configuration, architecture changes, resource modifications, or new features. Ensure the documentation accurately describes the current state of the infrastructure including any new resources, modified configurations, or architectural improvements."
+  }
+}

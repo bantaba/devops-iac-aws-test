@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Terraform Validate",
+  "description": "Automatically runs terraform validate whenever a .tf file is saved to ensure Terraform configuration syntax is correct",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.tf"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run 'terraform validate' to check the syntax and configuration of the Terraform files. If there are any validation errors, report them clearly and suggest fixes."
+  }
+}
